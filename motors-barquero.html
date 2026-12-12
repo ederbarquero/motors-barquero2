@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motors Barquero · Importación de coches deportivos</title>
+<meta name="description" content="Motors Barquero importa coches deportivos de Alemania, Japón y EE. UU.: búsqueda, inspección, transporte, impuestos y matriculación. Pide presupuesto sin compromiso.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green:#0F2B24; --green-2:#17392F; --brass:#C9A24B; --brass-2:#DDB961;
+    --bone:#EFEDE8; --ink:#121513; --grey:#5E6560; --white:#fff;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"DM Sans",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-size:18px;line-height:1.6;color:var(--ink);background:var(--bone);overflow-x:hidden}
+  h1,h2,h3,.brand{font-family:"Big Shoulders Display","Arial Narrow",Arial,sans-serif;margin:0;line-height:.98;text-transform:uppercase;letter-spacing:.01em}
+  a{color:inherit}
+  :focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  header.top{position:fixed;top:0;left:0;right:0;z-index:50;mix-blend-mode:difference;color:#fff}
+  header.top .wrap{max-width:none;display:flex;justify-content:space-between;align-items:center;padding:16px 28px}
+  .brand{font-weight:900;font-size:1.6rem;text-decoration:none}
+  nav a{margin-left:22px;text-decoration:none;font-size:.95rem}
+  nav a:hover{text-decoration:underline}
+
+  /* Marcos de foto: si falta la foto, se ve un fondo oscuro con el nombre del archivo */
+  .frame{overflow:hidden;position:relative;background:linear-gradient(135deg,var(--green-2),#0A1D18)}
+  .frame img{display:block;width:100%;height:100%;object-fit:cover}
+  .frame.missing img{display:none}
+  .frame.missing::after{content:"Añade tu foto: " attr(data-file);position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:var(--brass-2);font-size:1rem}
+
+  /* Hero */
+  .hero{position:relative;height:100vh;height:100svh;overflow:hidden;background:var(--bone)}
+  .hero-word{position:absolute;inset:0;display:grid;place-items:center;font-family:"Big Shoulders Display",Arial,sans-serif;font-weight:900;font-size:clamp(4.5rem,22vw,20rem);color:var(--green);z-index:1;user-select:none;text-transform:uppercase;line-height:.9}
+  .hero-media{position:absolute;inset:0;z-index:2}
+  .hero-media img{position:absolute;inset:0}
+  .hero-caption{position:absolute;left:0;right:0;bottom:0;z-index:3;padding:0 28px 48px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.65) 70%)}
+  .hero-caption h1{font-size:clamp(2.6rem,7vw,5.6rem);max-width:13ch;margin-bottom:14px}
+  .hero-caption p{max-width:46ch;margin:0 0 22px;color:#ECECEC}
+  .scrollhint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;font-size:.85rem;color:var(--green);opacity:.8}
+
+  .btn{display:inline-block;background:var(--brass);color:var(--ink);font:inherit;font-weight:700;padding:14px 30px;border-radius:4px;border:0;text-decoration:none;cursor:pointer}
+  .btn:hover{background:var(--brass-2)}
+
+  section{padding:96px 0}
+  h2{font-size:clamp(2.6rem,7vw,5rem);margin-bottom:16px;max-width:14ch;color:var(--green)}
+  .lead{max-width:56ch;color:var(--grey);margin:0}
+
+  .expand{padding:0}
+  .expand .frame{height:82vh;height:82svh}
+  .expand .copy{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;padding:56px 24px 96px;max-width:1080px;margin:0 auto}
+  .expand .copy h2{font-size:clamp(2rem,4vw,3rem);margin:0}
+  .expand .copy p{margin:0;color:var(--grey)}
+
+  .float{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:start;margin-top:56px}
+  .float .frame{aspect-ratio:4/5}
+  .float figure{margin:0}
+  .float figcaption{margin-top:12px;font-weight:700}
+  .float figcaption span{display:block;font-weight:400;color:var(--grey);font-size:.95rem}
+
+  .dark{background:var(--green);color:var(--white)}
+  .dark h2{color:var(--white)}
+  .dark .lead{color:#B9C9C2}
+  .steps{position:relative;margin-top:48px;padding-left:44px;max-width:760px}
+  .steps .rail{position:absolute;left:11px;top:6px;bottom:6px;width:3px;background:#2E4F44}
+  .steps .rail i{position:absolute;inset:0;background:var(--brass);transform-origin:top}
+  .step{position:relative;padding-bottom:36px}
+  .step::before{content:"";position:absolute;left:-41px;top:8px;width:15px;height:15px;border-radius:50%;background:var(--green);border:3px solid var(--brass)}
+  .step h3{font-size:1.9rem;margin-bottom:6px}
+  .step p{margin:0;color:#B9C9C2}
+
+  .contact{background:var(--ink);color:#fff}
+  .contact h2{color:#fff}
+  .contact .lead{color:#AEB4B0}
+  form{display:grid;gap:16px;max-width:580px;margin-top:32px}
+  label{display:grid;gap:6px;font-weight:700;font-size:.95rem}
+  input,textarea,select{font:inherit;width:100%;padding:13px 15px;border-radius:4px;border:2px solid transparent;background:#fff;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--brass)}
+  textarea{min-height:130px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .hp{position:absolute;left:-9999px}
+  .small{font-size:.88rem;color:#AEB4B0;margin:0}
+  footer{background:#0A0C0B;color:#868C88;padding:24px 0;font-size:.9rem}
+
+  @media(max-width:760px){
+    .expand .copy{grid-template-columns:1fr;gap:20px}
+    .float{grid-template-columns:1fr}
+    .row{grid-template-columns:1fr}
+    nav a{margin-left:14px}
+    .expand .frame{height:60vh}
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Motors Barquero</a>
+    <nav><a href="#servicio">Servicio</a><a href="#proceso">Proceso</a><a href="#contacto">Contacto</a></nav>
+  </div>
+</header>
+
+<main>
+
+<!--
+  FOTOS: crea una carpeta "fotos" junto a este archivo y guarda dentro tus imágenes
+  con estos nombres (o cambia los nombres en el HTML):
+    deportivo-hero.jpg   (horizontal, 1920x1080 o más)
+    deportivo-1.jpg      (horizontal, 1920x1080 o más)
+    deportivo-2.jpg      (horizontal, 1920x1080 o más)
+    galeria-1.jpg, galeria-2.jpg, galeria-3.jpg  (verticales, 4:5, ej. 1200x1500)
+  Mientras falte una foto, se muestra un recuadro oscuro con el nombre del archivo.
+-->
+
+<!-- HERO -->
+<div class="hero" id="hero">
+  <div class="hero-word" aria-hidden="true">Motors</div>
+  <div class="hero-media frame" data-file="fotos/deportivo-hero.jpg"><img src="fotos/deportivo-hero.jpg" alt="Coche deportivo importado por Motors Barquero" width="1920" height="1080"></div>
+  <div class="hero-caption">
+    <h1>El deportivo que sueñas, importado.</h1>
+    <p>Buscamos, traemos y matriculamos tu coche deportivo desde Alemania, Japón y EE. UU.</p>
+    <a class="btn" href="#contacto">Pedir presupuesto</a>
+  </div>
+  <div class="scrollhint" aria-hidden="true">Desliza ↓</div>
+</div>
+
+<!-- SERVICIO 1 -->
+<section class="expand" id="servicio">
+  <div class="wrap" style="padding-top:96px;padding-bottom:48px">
+    <h2 class="reveal">Lo encontramos por ti.</h2>
+  </div>
+  <div class="frame expand-frame" data-file="fotos/deportivo-1.jpg"><img src="fotos/deportivo-1.jpg" alt="Deportivo seleccionado para importar" width="1920" height="1080"></div>
+  <div class="copy">
+    <h3 class="reveal" style="font-size:clamp(2rem,4vw,3rem);color:var(--green)">Búsqueda y selección.</h3>
+    <p class="reveal">Los mejores deportivos están en mercados que no ves desde aquí. Rastreamos ofertas en Alemania, Japón y EE. UU., revisamos el historial y el estado, y te enviamos solo los que valen la pena, con el coste final ya calculado.</p>
+  </div>
+</section>
+
+<!-- SERVICIO 2 -->
+<section class="expand">
+  <div class="frame expand-frame" data-file="fotos/deportivo-2.jpg"><img src="fotos/deportivo-2.jpg" alt="Deportivo en transporte seguro" width="1920" height="1080"></div>
+  <div class="copy">
+    <h3 class="reveal" style="font-size:clamp(2rem,4vw,3rem);color:var(--green)">Transporte asegurado.</h3>
+    <p class="reveal">Un deportivo no viaja de cualquier manera. Coordinamos la compra, la documentación de exportación y un transporte cuidado y asegurado hasta tu puerta.</p>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section>
+  <div class="wrap">
+    <h2 class="reveal">Entregas recientes.</h2>
+    <p class="lead reveal">Pon aquí fotos de los coches que ya has entregado.</p>
+    <div class="float">
+      <figure data-speed="-1"><div class="frame" data-file="fotos/galeria-1.jpg"><img src="fotos/galeria-1.jpg" alt="Deportivo entregado 1" width="1200" height="1500"></div><figcaption>Marca, modelo y año<span>Desde Alemania</span></figcaption></figure>
+      <figure data-speed="1.2"><div class="frame" data-file="fotos/galeria-2.jpg"><img src="fotos/galeria-2.jpg" alt="Deportivo entregado 2" width="1200" height="1500"></div><figcaption>Marca, modelo y año<span>Desde Japón</span></figcaption></figure>
+      <figure data-speed="-.4"><div class="frame" data-file="fotos/galeria-3.jpg"><img src="fotos/galeria-3.jpg" alt="Deportivo entregado 3" width="1200" height="1500"></div><figcaption>Marca, modelo y año<span>Desde EE. UU.</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESO -->
+<section id="proceso" class="dark">
+  <div class="wrap">
+    <h2 class="reveal">Así trabajamos.</h2>
+    <div class="steps" id="steps">
+      <div class="rail"><i></i></div>
+      <div class="step"><h3>Nos cuentas qué buscas</h3><p>Modelo, año, kilometraje y presupuesto.</p></div>
+      <div class="step"><h3>Te enviamos opciones</h3><p>Con fotos, historial y presupuesto cerrado y desglosado.</p></div>
+      <div class="step"><h3>Compramos y transportamos</h3><p>Gestionamos la compra, la documentación y el envío asegurado.</p></div>
+      <div class="step"><h3>Impuestos y matriculación</h3><p>Tramitamos todo hasta que tu coche queda listo para circular.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2 class="reveal">Pide tu presupuesto.</h2>
+    <p class="lead reveal">Cuéntanos qué deportivo buscas y te respondemos por correo.</p>
+
+    <!-- IMPORTANTE: cambia TU_CORREO@EJEMPLO.COM por tu correo real (solo aquí, en el formulario) -->
+    <form action="https://formsubmit.co/TU_CORREO@EJEMPLO.COM" method="POST">
+      <input type="hidden" name="_subject" value="Nueva consulta desde la web de Motors Barquero">
+      <input type="hidden" name="_template" value="table">
+      <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="row">
+        <label>Nombre<input type="text" name="nombre" required autocomplete="name"></label>
+        <label>Correo electrónico<input type="email" name="email" required autocomplete="email"></label>
+      </div>
+      <div class="row">
+        <label>Teléfono (opcional)<input type="tel" name="telefono" autocomplete="tel"></label>
+        <label>País de origen
+          <select name="origen"><option>Alemania</option><option>Otro país de Europa</option><option>Japón</option><option>EE. UU.</option><option>Otro</option><option>No lo sé aún</option></select>
+        </label>
+      </div>
+      <label>¿Qué deportivo buscas?<textarea name="mensaje" required placeholder="Marca, modelo, año aproximado, presupuesto…"></textarea></label>
+      <button class="btn" type="submit">Enviar consulta</button>
+      <p class="small">Solo usaremos tus datos para responder a tu consulta.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© <span id="y"></span> Motors Barquero · Importación de coches deportivos · TU_CORREO@EJEMPLO.COM</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+  document.getElementById('y').textContent = new Date().getFullYear();
+
+  // Si una foto no carga, el marco muestra el aviso con el nombre del archivo
+  document.querySelectorAll('.frame img').forEach(function(img){
+    function miss(){ img.closest('.frame').classList.add('missing'); }
+    img.addEventListener('error', miss, {once:true});
+    if(img.complete && img.naturalWidth === 0) miss();
+  });
+
+  gsap.registerPlugin(ScrollTrigger);
+  var mm = gsap.matchMedia();
+
+  mm.add('(prefers-reduced-motion: no-preference)', function(){
+
+    // 1) Hero: la imagen se expande a pantalla completa
+    var tl = gsap.timeline({
+      scrollTrigger:{ trigger:'#hero', start:'top top', end:'+=130%', scrub:1, pin:true, anticipatePin:1 }
+    });
+    tl.fromTo('.hero-media', {clipPath:'inset(24% 30% 24% 30% round 18px)'}, {clipPath:'inset(0% 0% 0% 0% round 0px)', ease:'none'}, 0)
+      .fromTo('.hero-media img', {scale:1.5}, {scale:1, ease:'none'}, 0)
+      .fromTo('.hero-word', {scale:1}, {scale:1.15, ease:'none'}, 0)
+      .fromTo('.hero-caption', {opacity:0, y:40}, {opacity:1, y:0, ease:'none'}, 0.55)
+      .to('.scrollhint', {opacity:0, ease:'none'}, 0);
+
+    // 2) Imágenes anchas: se expanden al entrar
+    gsap.utils.toArray('.expand-frame').forEach(function(frame){
+      gsap.fromTo(frame, {clipPath:'inset(0% 20% 0% 20% round 18px)'}, {
+        clipPath:'inset(0% 0% 0% 0% round 0px)', ease:'none',
+        scrollTrigger:{ trigger:frame, start:'top 90%', end:'top 15%', scrub:1 }
+      });
+    });
+
+    // 3) Parallax interior de cada foto (menos el hero, que ya se anima arriba)
+    gsap.utils.toArray('.expand-frame img, .float .frame img').forEach(function(img){
+      gsap.fromTo(img, {scale:1.18, yPercent:-6}, {
+        scale:1.18, yPercent:6, ease:'none',
+        scrollTrigger:{ trigger:img.parentElement, start:'top bottom', end:'bottom top', scrub:true }
+      });
+    });
+
+    // 4) Elementos flotantes a distinta velocidad
+    gsap.utils.toArray('[data-speed]').forEach(function(el){
+      var v = parseFloat(el.dataset.speed) * 70;
+      gsap.fromTo(el, {y:-v}, {
+        y:v, ease:'none',
+        scrollTrigger:{ trigger:el, start:'top bottom', end:'bottom top', scrub:true }
+      });
+    });
+
+    // 5) Textos que aparecen
+    gsap.utils.toArray('.reveal').forEach(function(el){
+      gsap.from(el, {y:40, opacity:0, duration:.9, ease:'power3.out',
+        scrollTrigger:{ trigger:el, start:'top 88%', once:true } });
+    });
+
+    // 6) Línea del proceso
+    gsap.fromTo('#steps .rail i', {scaleY:0}, {
+      scaleY:1, ease:'none',
+      scrollTrigger:{ trigger:'#steps', start:'top 70%', end:'bottom 70%', scrub:true }
+    });
+  });
+</script>
+</body>
+</html>
